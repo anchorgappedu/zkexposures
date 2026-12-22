@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ZKexposures</title>
-<meta name="claude:search" content="Portfolio website for ZKexposures, a car photographer and videographer in Virginia. Visitors scroll to drive a rendered Pagani Utopia from a warm 35mm-style sunrise into a cool blue night city, press a shutter to take their own frames, watch supercar clips and a film strip of stills, rev a BMW straight-six tachometer. Bold, cinematic, scroll-animated landing page.">
+<meta name="claude:search" content="Portfolio website for ZKexposures, a car photographer and videographer in Virginia. Visitors scroll to drive a rendered Pagani Utopia from a warm 35mm-style sunrise into a cool blue night city, press a shutter to take their own frames, watch supercar clips and a film strip of stills, hear a BMW straight-six run through the gears on a live tachometer. Bold, cinematic, scroll-animated landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,500..900&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -134,6 +134,8 @@ dialog div{display:flex;justify-content:space-between;align-items:center;gap:12p
 .tw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
 #tach{width:100%;max-width:520px;display:block;margin:auto}
 #rev{background:#fff;color:#8e130b;margin-top:28px;font-size:18px;padding:12px 32px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}.go #rev{margin:0;min-width:190px}
+#gear{font:800 24px Anybody,sans-serif}#gear.hit{color:var(--gold)}
 #rev:active{background:var(--gold)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:clamp(36px,5vw,64px) 0 0}
 .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
@@ -142,8 +144,8 @@ dialog div{display:flex;justify-content:space-between;align-items:center;gap:12p
 @media(max-width:760px){.tw{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="e46" class="band"><div class="in">
-  <div class="tw"><div><h2>My favorite car is the BMW E46 M3</h2><p style="margin-top:18px">It has a straight-six that pulls all the way to 8,000 rpm. Hold the button and listen to a real one climb.</p>
-  <button class="btn" id="rev">Hold to rev</button><p class="note">Turn your sound on. This is a real E46 M3, and it follows the needle.</p></div>
+  <div class="tw"><div><h2>My favorite car is the BMW E46 M3</h2><p style="margin-top:18px">It has a straight-six that pulls all the way to 8,000 rpm. Start the run and hear a race-built one go up through the gears.</p>
+  <div class="go"><button class="btn" id="rev" aria-pressed="false">Start the run</button><strong id="gear">Ready</strong></div><p class="note">Turn your sound on. This is a real onboard recording from Mugello, and the needle follows every shift.</p></div>
   <svg id="tach" viewBox="0 0 400 400" role="img" aria-label="Tachometer reading up to 9,000 rpm with a red zone from 8,000"></svg></div>
   <dl class="facts"><div><dt>cubic centimeters, in a straight line of six</dt><dd>3,246</dd></div><div><dt>horsepower in the US version</dt><dd>333</dd></div><div><dt>rpm redline</dt><dd>8,000</dd></div></dl>
 </div></section>
@@ -156,7 +158,7 @@ footer.band{padding-block:40px}
 footer small{display:block;font-size:14px;line-height:1.6;margin-top:26px;max-width:90ch}
 </style>
 <section id="follow" class="band"><div class="in row"><div><h2>See the next one first</h2><p style="margin-top:14px">New cars go up on TikTok.</p></div><a class="btn" style="background:var(--red);color:#fff;font-size:20px;min-height:60px;padding-inline:34px" href="https://www.tiktok.com/@zkexposures" target="_blank" rel="noopener">Follow @zkexposures</a></div></section>
-<footer class="band"><div class="in row"><h3 style="font-size:26px">ZKexposures</h3><p>Photos and video by Zain, Virginia</p><a href="#drive">Drive it again</a></div><div class="in"><small>The car in the drive is rendered from <a href="https://sketchfab.com/3d-models/2025-pagani-utopia-roadster-6234da4b156440a6bd9ae8e95cd410f7" target="_blank" rel="noopener">2025 Pagani Utopia Roadster</a> by <a href="https://sketchfab.com/ddiaz-design" target="_blank" rel="noopener">Ddiaz Design</a>, used under <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Changes: relit and rendered as side-view images, which are shared under the same licence. Class project, not affiliated with Pagani.</small></div></footer>
+<footer class="band"><div class="in row"><h3 style="font-size:26px">ZKexposures</h3><p>Photos and video by Zain, Virginia</p><a href="#drive">Drive it again</a></div><div class="in"><small>The car in the drive is rendered from <a href="https://sketchfab.com/3d-models/2025-pagani-utopia-roadster-6234da4b156440a6bd9ae8e95cd410f7" target="_blank" rel="noopener">2025 Pagani Utopia Roadster</a> by <a href="https://sketchfab.com/ddiaz-design" target="_blank" rel="noopener">Ddiaz Design</a>, used under <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Changes: relit and rendered as side-view images, which are shared under the same licence. Engine sound: E46 M3 race car at Mugello, recorded by NM2255 on YouTube. Class project, not affiliated with Pagani.</small></div></footer>
 
 <script>
 {
@@ -288,26 +290,24 @@ vs.forEach(v=>{io.observe(v);if(calm)v.controls=true;else{v.tabIndex=0;const fli
 const ang=r=>(-220+r/9000*260)*Math.PI/180,pt=(r,d)=>`${200+Math.cos(ang(r))*d} ${200+Math.sin(ang(r))*d}`;
 let tk='';for(let r=0;r<=9000;r+=250){const M=r%1000===0;tk+=`<path d="M${pt(r,168)}L${pt(r,M?146:158)}" stroke="${r>=8000?'#ff4a33':'#fff'}" stroke-width="${M?5:2}"/>`;if(M){const[x,y]=pt(r,122).split(' ');tk+=`<text x="${x}" y="${+y+9}" fill="${r>=8000?'#ff6a55':'#fff'}" font-size="26" text-anchor="middle" font-weight="800" font-family="Anybody,sans-serif">${r/1000}</text>`}}
 $('tach').innerHTML=`<circle cx="200" cy="200" r="196" fill="#8e130b"/><circle cx="200" cy="200" r="186" fill="#120d10"/><path d="M${pt(8000,174)}A174 174 0 0 1 ${pt(9000,174)}" stroke="#ff4a33" stroke-width="8" fill="none"/>${tk}<g id="cyl">${[0,1,2,3,4,5].map(i=>`<circle cx="${140+i*24}" cy="312" r="8" fill="#3a2a2c"/>`).join('')}</g><text x="200" y="345" fill="#d9c9c4" font-size="15" text-anchor="middle" font-family="Figtree,sans-serif">cylinders firing</text><text id="num" x="200" y="284" fill="#fff" font-size="30" font-weight="800" text-anchor="middle" font-family="Anybody,sans-serif">0</text><g id="ndl"><path d="M186 196L342 199v2L186 204z" fill="#ffc044"/></g><circle cx="200" cy="200" r="20" fill="#2b2024"/>`;
-let rpm=0,held=false,on=false,ac,au,last=0,fire=0;const ORD=[0,4,2,5,1,3],dots=[...$('cyl').children];
+/* One recorded lap section, looped. RUN = [seconds, rpm] measured from the engine note, so the needle follows the real shifts. */
+const RUN=[[0.0,5800],[0.6,6000],[1.6,6440],[2.6,6740],[3.6,6940],[4.1,7160],[4.6,7480],[5.1,7800],[5.6,8120],[6.07,8420],[6.16,6920],[6.4,7080],[7.1,7440],[8.6,8000],[10.0,8380],[10.1,7420],[10.6,7560],[12.6,8040],[14.65,8420],[14.75,7800],[15.6,7900],[16.96,8060],[17.11,7800],[17.26,7720],[17.46,7400],[17.66,7120],[17.86,6880],[18.06,6560],[18.26,6280],[18.86,6240],[19.06,5960],[19.21,6640],[19.46,6520],[19.66,6240],[19.86,6040],[20.06,5880],[20.86,5680],[21.46,5920],[21.86,5920],[22.66,5680],[23.05,5780]],LAP=23.061,LEAD=.03,UP=[6.1,10.04,14.7],BRK=16.96;
+let rpm=0,on=false,want=false,ac,buf,src,vol,t0=0,last=0,fire=0;const ORD=[0,4,2,5,1,3],dots=[...$('cyl').children],rv=$('rev'),say=$('gear');
+const mp3=fetch('m3-run.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+const at=s=>{let i=0;while(i<RUN.length-2&&s>RUN[i+1][0])i++;const[a,A]=RUN[i],[b,B]=RUN[i+1];return mix(A,B,cl((s-a)/(b-a)))};
 function gauge(){$('ndl').setAttribute('transform',`rotate(${-220+rpm/9000*260} 200 200)`);$('num').textContent=(Math.round(rpm/50)*50).toLocaleString('en-US');dots.forEach((d,i)=>d.setAttribute('fill',rpm>300&&ORD[Math.floor(fire)%6]===i?'#ffc044':'#3a2a2c'))}
-/* Real E46 M3 recording, cut into two loops (throttle on, throttle off), each held at 5,000 rpm. Speed follows the needle. */
-const wav=['rev-on.wav','rev-off.wav'].map(u=>fetch(u).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null));
-async function sound(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();if(au||sound.busy)return;sound.busy=true;
- const bufs=await Promise.all(wav.map(async p=>{const b=await p;return b&&ac.decodeAudioData(b)}));if(!bufs[0]||!bufs[1])return;
- const out=ac.createGain(),lp=ac.createBiquadFilter(),cp=ac.createDynamicsCompressor();out.gain.value=0;lp.type='lowpass';lp.connect(out).connect(cp).connect(ac.destination);
- const[on_,off_]=bufs.map(b=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g).connect(lp);s.start();return{s,g}});au={out,lp,on_,off_}}catch{}}
-function hum(){if(!au)return;const t=ac.currentTime,r=Math.max(.18,rpm/5000),gas=held&&cut<=0;
- for(const k of[au.on_,au.off_])k.s.playbackRate.setTargetAtTime(r,t,.015);
- au.on_.g.gain.setTargetAtTime(gas?1:.12,t,gas?.025:.05);au.off_.g.gain.setTargetAtTime(gas?.15:.6,t,.05);
- au.lp.frequency.setTargetAtTime(gas?9000:1800+rpm*.5,t,.05);au.out.gain.setTargetAtTime(rpm<500?0:.25+.6*Math.min(1,rpm/7000),t,.04)}
-let cut=0;
-function spin(t){const d=Math.min(.05,(t-last)/1000||.016);last=t;
- if(held){if(rpm>7950)cut=.07;cut-=d;rpm+=cut>0?-5200*d:(rpm<900?3000:3300+rpm*.35)*d}else rpm-=(1500+rpm*.75)*d;
- rpm=cl(rpm,0,8050);fire+=(3+rpm/700)*d;gauge();hum();if(held||rpm>0)requestAnimationFrame(spin);else on=false}
-const down=()=>{held=true;sound();if(!on){on=true;last=performance.now();requestAnimationFrame(spin)}},lift=()=>held=false;
-const rv=$('rev');rv.onpointerdown=e=>{try{rv.setPointerCapture(e.pointerId)}catch{}down()};rv.onpointerup=rv.onpointercancel=rv.onblur=lift;rv.oncontextmenu=e=>e.preventDefault();
-rv.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();down()}};rv.onkeyup=lift;
-document.addEventListener('visibilitychange',()=>{if(document.hidden){held=false;rpm=0;hum()}});gauge();
+function run(t){const d=Math.min(.05,(t-last)/1000||.016);last=t;
+ if(on){const s=((ac.currentTime-t0)%LAP+LAP)%LAP;rpm+=(at(s)-rpm)*Math.min(1,d*26);const up=UP.some(u=>s>=u-.05&&s<u+.75);say.textContent=up?'Upshift':s>BRK?'Braking':'Full throttle';say.classList.toggle('hit',up)}
+ else rpm=Math.max(0,rpm-(2600+rpm*1.6)*d);
+ fire+=(3+rpm/700)*d;gauge();if(on||rpm>0)requestAnimationFrame(run)}
+async function go(){want=true;rv.textContent='Stop';rv.setAttribute('aria-pressed','true');
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();if(!buf){const b=await mp3;if(b)buf=await ac.decodeAudioData(b)}}catch{}
+ if(!want||on)return;if(!buf){halt();say.textContent='The sound could not load. Refresh the page and try again.';return}
+ src=ac.createBufferSource();vol=ac.createGain();src.buffer=buf;src.loop=true;src.loopStart=LEAD;src.loopEnd=LEAD+LAP;vol.gain.setValueAtTime(0,ac.currentTime);vol.gain.linearRampToValueAtTime(.8,ac.currentTime+.12);
+ src.connect(vol).connect(ac.destination);src.start(0,LEAD);t0=ac.currentTime;const idle=rpm<=0;on=true;last=performance.now();if(idle)requestAnimationFrame(run)}
+function halt(){want=false;rv.textContent='Start the run';rv.setAttribute('aria-pressed','false');say.textContent='Ready';say.classList.remove('hit');if(!on)return;on=false;vol.gain.cancelScheduledValues(ac.currentTime);vol.gain.setTargetAtTime(0,ac.currentTime,.12);src.stop(ac.currentTime+.8)}
+rv.onclick=()=>want?halt():go();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});new IntersectionObserver(e=>{if(!e[0].isIntersecting)halt()}).observe($('e46'));gauge();
 
 }
 </script>
