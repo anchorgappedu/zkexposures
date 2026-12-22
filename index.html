@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ZKexposures</title>
-<meta name="claude:search" content="Portfolio website for ZKexposures, a car photographer and videographer in Virginia. Visitors scroll to drive a rendered Pagani Utopia from a warm 35mm-style sunrise into a cool blue night city, press a shutter to take their own frames, watch supercar clips and a film strip of stills, hear a BMW straight-six run through the gears on a live tachometer, and fill in a short form that writes a message to copy. Bold, cinematic, scroll-animated landing page.">
+<meta name="claude:search" content="Portfolio website for ZKexposures, a car photographer and videographer in Virginia. Visitors scroll to drive a rendered Pagani Utopia from a warm 35mm-style sunrise into a cool blue night city, press a shutter to take their own frames, watch supercar clips and a film strip of stills, hear a BMW straight-six run through the gears on a live tachometer, and send a message with a short contact form. Bold, cinematic, scroll-animated landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,500..900&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -165,6 +165,9 @@ dialog div{display:flex;justify-content:space-between;align-items:center;gap:12p
 #letter :focus-visible{outline-color:var(--red)}
 #preview{border-block:2px dashed #b9a596;padding:18px 0;margin:4px 0 20px;white-space:pre-line;overflow-wrap:anywhere;max-width:none}
 #letter .row{justify-content:flex-start;gap:12px}
+#letter [hidden]{display:none}#send:disabled{opacity:.6;cursor:wait}
+#sent{font-weight:700;margin-top:14px}#sent:empty{display:none}#sent.bad{color:#a3160c}
+.fine{font-size:14px;margin-top:12px}
 footer{background:var(--ink);color:var(--ivory)}
 footer.band{padding-block:40px}
 footer small{display:block;font-size:14px;line-height:1.6;margin-top:26px;max-width:90ch}
@@ -178,14 +181,17 @@ footer small{display:block;font-size:14px;line-height:1.6;margin-top:26px;max-wi
     <div><dt>What light do you like best?</dt><dd>Warm early morning, with a 35mm film look. Sometimes dark and cool.</dd></div>
     <div><dt>What's your favorite car?</dt><dd>BMWs, especially the <a href="#e46">E46 M3</a>.</dd></div>
     <div><dt>Is the Pagani real?</dt><dd>The one in <a href="#utopia">the photo</a> is, and I took that picture. The one you drive at the top is a 3D model, credited below.</dd></div>
-    <div><dt>How do I reach you?</dt><dd>On TikTok, at <a href="https://www.tiktok.com/@zkexposures" target="_blank" rel="noopener">@zkexposures</a>.</dd></div>
+    <div><dt>How do I reach you?</dt><dd>Send me a message with the form here, or find me on TikTok at <a href="https://www.tiktok.com/@zkexposures" target="_blank" rel="noopener">@zkexposures</a>.</dd></div>
   </dl></div>
   <form id="letter"><h3>Start your message here</h3>
-    <label for="who">Your first name</label><input id="who" maxlength="40" autocomplete="off">
-    <label for="role">I'm a</label><select id="role"><option>car fan</option><option>car owner</option><option>photographer</option><option>classmate</option></select>
-    <label for="note">Your question, or a car I should see</label><textarea id="note" maxlength="400"></textarea>
+    <label for="who">Your first name</label><input id="who" name="name" maxlength="40" autocomplete="given-name" required>
+    <label for="mail">Your email, if you want a reply</label><input id="mail" name="email" type="email" maxlength="120" autocomplete="email">
+    <label for="role">I'm a</label><select id="role" name="role"><option>car fan</option><option>car owner</option><option>photographer</option><option>classmate</option></select>
+    <label for="note">Your question, or a car I should see</label><textarea id="note" name="message" maxlength="1000" required></textarea>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <p id="preview" aria-live="polite"></p>
-    <div class="row"><button type="button" class="btn" id="copy" style="background:var(--red);color:#fff">Copy the message</button><a class="btn" style="border:2px solid" href="https://www.tiktok.com/@zkexposures" target="_blank" rel="noopener">Open TikTok</a></div>
+    <div class="row"><button class="btn" id="send" style="background:var(--red);color:#fff">Send</button><button type="button" class="btn" id="copy" hidden style="background:var(--ink);color:#fff">Copy the message</button><a class="btn" style="border:2px solid" href="https://www.tiktok.com/@zkexposures" target="_blank" rel="noopener">Open TikTok</a></div>
+    <p id="sent" role="status"></p><p class="fine">Your message is delivered by Formspree. Please don't include private details.</p>
   </form>
 </div></section>
 <footer class="band"><div class="in row"><h3 style="font-size:26px">ZKexposures</h3><p>Photos and video by Zain, Virginia</p><a href="#drive">Drive it again</a></div><div class="in"><small>The car in the drive is rendered from <a href="https://sketchfab.com/3d-models/2025-pagani-utopia-roadster-6234da4b156440a6bd9ae8e95cd410f7" target="_blank" rel="noopener">2025 Pagani Utopia Roadster</a> by <a href="https://sketchfab.com/ddiaz-design" target="_blank" rel="noopener">Ddiaz Design</a>, used under <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Changes: relit and rendered as side-view images, which are shared under the same licence. Engine sound: E46 M3 race car at Mugello, recorded by NM2255 on YouTube. Class project, not affiliated with Pagani.</small></div></footer>
@@ -353,9 +359,15 @@ rv.onpointerdown=e=>{if(e.button)return;try{rv.setPointerCapture(e.pointerId)}ca
 rv.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();down()}};rv.onkeyup=lift;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)lift()});gauge();
 
-/* ---------- message builder: nothing is sent, the visitor copies it ---------- */
+/* ---------- contact form, delivered by Formspree ---------- */
+const FORM='https://formspree.io/f/xrpkopzd';
 const letter=()=>{const n=$('who').value.trim(),q=$('note').value.trim();$('preview').textContent=`Hey Zain,\n\nI'm a ${$('role').value} and I just saw your site.${q?'\n\n'+q:''}\n\n${n||'Your name'}`};
-$('letter').oninput=letter;$('letter').onsubmit=e=>e.preventDefault();letter();
+$('letter').oninput=letter;letter();
+$('letter').onsubmit=async e=>{e.preventDefault();const b=$('send'),s=$('sent');if(b.disabled)return;b.disabled=true;b.textContent='Sending';s.className='';s.textContent='';let why='';
+ try{const d=new FormData($('letter'));if(!d.get('email'))d.delete('email');d.append('_subject','ZKexposures message from '+$('who').value.trim());const c=new AbortController(),k=setTimeout(()=>c.abort(),15000);
+  const r=await fetch(FORM,{method:'POST',body:d,headers:{Accept:'application/json'},signal:c.signal});clearTimeout(k);if(!r.ok){const j=await r.json().catch(()=>({}));why=(j.errors||[]).map(x=>x.message).join(' ')||'error '+r.status}}catch{why='no connection'}
+ b.disabled=false;b.textContent='Send';if(why){s.className='bad';s.textContent=`It didn't send (${why}). Try again, or copy it and message me on TikTok.`;$('copy').hidden=false}
+ else{$('letter').reset();letter();$('copy').hidden=true;s.textContent='Sent! Thanks for the message.'}};
 $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('preview').textContent)}catch{ok=false;const g=document.createRange();g.selectNodeContents($('preview'));const s=getSelection();s.removeAllRanges();s.addRange(g)}$('copy').textContent=ok?'Copied':'Selected, now copy it';setTimeout(()=>$('copy').textContent='Copy the message',2200)};
 }
 </script>
